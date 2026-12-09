@@ -21022,20 +21022,16 @@ One limitation is that Adams is far to the right, so the smallest values are clo
 </main>
 <style>
   details.eda-section {
-    margin: 16px 0 16px 170px;
-    width: calc(100% - 170px);
-    box-sizing: border-box;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 4px 12px;
+    margin: 16px 0; border: 1px solid #ddd; border-radius: 6px;
+    padding: 4px 12px; box-sizing: border-box;
   }
-
   details.eda-section > summary {
-    cursor: pointer;
-    font-size: 20px;
-    font-weight: 600;
-    padding: 10px 0;
+    cursor: pointer; font-size: 20px; font-weight: 600; padding: 10px 0;
     font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  .eda-collapse {
+    margin: 12px 0 8px; padding: 4px 12px; font-size: 13px;
+    border: 1px solid #ccc; border-radius: 4px; background: #f7f7f7; cursor: pointer;
   }
 </style>
 <script>
@@ -21046,6 +21042,7 @@ One limitation is that Adams is far to the right, so the smallest values are clo
     const start = cells.findIndex(c => hasHeading(c, 'Data Cleaning and Exploratory Data Analysis'));
     const end = cells.findIndex(c => hasHeading(c, 'Final Visualizations'));
     if (start < 0 || end <= start) return;
+
     const box = document.createElement('details');
     box.className = 'eda-section';
     const label = document.createElement('summary');
@@ -21053,6 +21050,24 @@ One limitation is that Adams is far to the right, so the smallest values are clo
     box.appendChild(label);
     cells[start].parentNode.insertBefore(box, cells[start]);
     for (let i = start; i < end; i++) box.appendChild(cells[i]);
+
+    // Collapse button at the bottom
+    const btn = document.createElement('button');
+    btn.className = 'eda-collapse';
+    btn.textContent = '▲ Collapse this section';
+    btn.onclick = () => { box.open = false; box.scrollIntoView({ block: 'center' }); };
+    box.appendChild(btn);
+
+    // Line up with the headings when collapsed, full width when open
+    const ref = cells[end].querySelector('.jp-RenderedMarkdown, .jp-RenderedHTMLCommon');
+    function place() {
+      const shift = ref ? Math.round(ref.getBoundingClientRect().left - box.parentNode.getBoundingClientRect().left) : 0;
+      if (box.open) { box.style.marginLeft = ''; box.style.width = ''; }
+      else { box.style.marginLeft = shift + 'px'; box.style.width = 'calc(100% - ' + shift + 'px)'; }
+    }
+    box.addEventListener('toggle', place);
+    window.addEventListener('resize', place);
+    place();
   })();
 </script>
 </body>
