@@ -21020,5 +21020,29 @@ One limitation is that Adams is far to the right, so the smallest values are clo
 </div>
 </div>
 </main>
+    <style>
+  .code-toggle {
+    margin: 6px 0; padding: 3px 10px; font-size: 12px;
+    border: 1px solid #ccc; border-radius: 4px;
+    background: #f7f7f7; cursor: pointer;
+  }
+  .code-toggle:hover { background: #eaeaea; }
+</style>
+<script>
+  document.querySelectorAll('.jp-CodeCell').forEach(cell => {
+    const input = cell.querySelector('.jp-Cell-inputWrapper') || cell.querySelector('.jp-InputArea');
+    if (!input) return;
+    const btn = document.createElement('button');
+    btn.className = 'code-toggle';
+    btn.textContent = 'Show code';
+    input.style.display = 'none';
+    btn.onclick = () => {
+      const hidden = input.style.display === 'none';
+      input.style.display = hidden ? '' : 'none';
+      btn.textContent = hidden ? 'Hide code' : 'Show code';
+    };
+    cell.insertBefore(btn, input);
+  });
+</script>
 </body>
 </html>
