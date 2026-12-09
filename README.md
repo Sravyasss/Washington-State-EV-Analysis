@@ -1,6 +1,6 @@
 # Charging Behind the Curve: Electric Vehicle Adoption and Public Charging Supply in Washington State (2017–2025)
 
-**Interactive notebook (rendered `index.html`):** https://sravyasss.github.io/Washington-State-EV-Analysis/
+**Interactive notebook:** https://sravyasss.github.io/Washington-State-EV-Analysis/
 
 The page above is the rendered version of the complete notebook (`Code/03_ev_adoption_complete_notebook.ipynb`), which covers EDA, cleaning, merging and all final visualizations.
 
@@ -79,6 +79,11 @@ Washington-State-EV-Analysis/
 ├── data/
 │   ├── 01_raw_data.zip
 │   └── 02_cleaned_merged_data.zip
+│ 
+├── report/
+│   └── Final project Report-DATA 5310.pdf
+│
+├── Final_Presentation.pdf
 │
 ├── index.html
 ├── README.md
