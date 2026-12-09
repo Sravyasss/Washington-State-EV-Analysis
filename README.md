@@ -43,7 +43,7 @@ The data cleaning is documented in the EDA notebook (`eda.html`). The final anal
 - Classified counties with codes 1 to 3 as metro (19 counties) and codes 4 to 9 as nonmetro (20 counties).
 - Marked each county as on an interstate or not using the WSDOT route data.
 
-**Analysis (final code notebook)**
+**Analysis (Final code notebook)**
 - Step 1: Merged all sources by county FIPS code and year into a panel of 351 rows (39 counties, 9 years), and checked for duplicates, missing values and that battery EVs plus plug-in hybrids equal total EVs.
 - Created two rates: public ports per 1,000 registered EVs (charging supply) and EVs per 1,000 residents (adoption). Statewide and group rates are calculated from combined totals, and counties with fewer than 500 EVs in 2025 are flagged because their ratios can change sharply.
 - Step 2: Three exploratory plots to check the basic properties of the data.
@@ -80,7 +80,6 @@ The data cleaning is documented in the EDA notebook (`eda.html`). The final anal
 
 Anushka Maddisetty, Hamda Hassan, Hemant Arulijothi, Sandeep Mukkala and Sravya Murala
 
-DATA 5310 Data Visualization, Fall 2026. Instructor: Dr. Ariana Mendible.
 
 ## License
 
