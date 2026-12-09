@@ -21020,29 +21020,31 @@ One limitation is that Adams is far to the right, so the smallest values are clo
 </div>
 </div>
 </main>
-    <style>
-  .code-toggle {
-    margin: 6px 0; padding: 3px 10px; font-size: 12px;
-    border: 1px solid #ccc; border-radius: 4px;
-    background: #f7f7f7; cursor: pointer;
+<style>
+  details.eda-section {
+    margin: 16px 0; border: 1px solid #ddd; border-radius: 6px; padding: 4px 12px;
   }
-  .code-toggle:hover { background: #eaeaea; }
+  details.eda-section > summary {
+    cursor: pointer; font-size: 20px; font-weight: 600; padding: 10px 0;
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
 </style>
 <script>
-  document.querySelectorAll('.jp-CodeCell').forEach(cell => {
-    const input = cell.querySelector('.jp-Cell-inputWrapper') || cell.querySelector('.jp-InputArea');
-    if (!input) return;
-    const btn = document.createElement('button');
-    btn.className = 'code-toggle';
-    btn.textContent = 'Show code';
-    input.style.display = 'none';
-    btn.onclick = () => {
-      const hidden = input.style.display === 'none';
-      input.style.display = hidden ? '' : 'none';
-      btn.textContent = hidden ? 'Hide code' : 'Show code';
-    };
-    cell.insertBefore(btn, input);
-  });
+  (function () {
+    const cells = [...document.querySelectorAll('.jp-Cell')];
+    const hasHeading = (c, txt) =>
+      [...c.querySelectorAll('h2')].some(h => h.textContent.trim().startsWith(txt));
+    const start = cells.findIndex(c => hasHeading(c, 'Data Cleaning and Exploratory Data Analysis'));
+    const end = cells.findIndex(c => hasHeading(c, 'Final Visualizations'));
+    if (start < 0 || end <= start) return;
+    const box = document.createElement('details');
+    box.className = 'eda-section';
+    const label = document.createElement('summary');
+    label.textContent = 'Data Cleaning and Exploratory Data Analysis (click to expand)';
+    box.appendChild(label);
+    cells[start].parentNode.insertBefore(box, cells[start]);
+    for (let i = start; i < end; i++) box.appendChild(cells[i]);
+  })();
 </script>
 </body>
 </html>
